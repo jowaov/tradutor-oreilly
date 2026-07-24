@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="manifest.open_in_tab" content="true">
+    <title>Tradutor O'Reilly</title>
+    <script type="module" crossorigin src="/chunks/options-DgkNXE5o.js"></script>
+    <link rel="modulepreload" crossorigin href="/chunks/browser-B79nNR8W.js">
+    <link rel="stylesheet" crossorigin href="/assets/options-DQPE2PJG.css">
+  </head>
+  <body>
+    <main class="page">
+      <div class="card">
+        <h1>Tradutor O'Reilly</h1>
+
+        <form id="settings-form">
+          <section>
+            <div class="label-row">
+              <h2>Chave Cerebras</h2>
+              <span id="key-state" class="badge">Não configurada</span>
+            </div>
+
+            <p class="free-note">
+              É grátis — a Cerebras não cobra nada e não pede cartão.
+            </p>
+
+            <details class="howto" open>
+              <summary>Como pegar a chave</summary>
+              <ol>
+                <li>
+                  Abra
+                  <a href="https://cloud.cerebras.ai/" target="_blank" rel="noreferrer">cloud.cerebras.ai</a>
+                  e entre com um e-mail ou com sua conta Google.
+                </li>
+                <li>
+                  Ao verificar sua conta e preencher seu nome, clique em
+                  avançar, depois clique em “SKIP - BRING ME TO THE CONSOLE”.
+                </li>
+                <li>Clique em <strong>COPY API KEY</strong> e cole abaixo.</li>
+              </ol>
+              <img src="/cerebras-api.png" alt="Card API key no dashboard da Cerebras com o botão COPY API KEY">
+            </details>
+
+            <div class="input-row">
+              <input id="api-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="csk-…">
+              <button id="toggle-key" type="button">Mostrar</button>
+            </div>
+            <button id="test-key" type="button" class="block">
+              Verificar e salvar
+            </button>
+            <p id="model-results" aria-live="polite"></p>
+          </section>
+
+          <section>
+            <h2>Preferências</h2>
+            <label for="model">Modelo</label>
+            <select id="model" name="model">
+              <option value="gemma-4-31b">Gemma 4 31B · ★★★★★</option>
+              <option value="gpt-oss-120b">GPT-OSS 120B · ★★★☆☆</option>
+            </select>
+            <p class="model-hint">★ = qualidade de tradução em PT-BR</p>
+            <label class="check-row">
+              <input id="auto-translate" type="checkbox">
+              <span>Traduzir automaticamente</span>
+            </label>
+            <label class="check-row">
+              <input id="consent" type="checkbox" checked>
+              <span>Autorizo enviar o texto à Cerebras</span>
+            </label>
+          </section>
+
+          <button id="save" type="submit" class="primary block">Salvar</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="maintenance">
+          <p id="cache-stats">Calculando cache…</p>
+          <div class="row">
+            <button id="clear-cache" type="button">Limpar cache</button>
+            <button id="remove-key" type="button" class="danger">
+              Remover chave
+            </button>
+          </div>
+        </section>
+
+        <footer>
+          <a id="privacy-link" href="#" target="_blank">Política de privacidade</a>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
